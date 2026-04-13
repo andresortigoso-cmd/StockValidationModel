@@ -1,0 +1,16 @@
+{
+  "Technology": "XLK",
+  "Healthcare": "XLV",
+  "Financial Services": "XLF",
+  "Energy": "XLE",
+  "Consumer Cyclical": "XLY",
+  "Consumer Defensive": "XLP",
+  "Industrials": "XLI",
+  "Basic Materials": "XLB",
+  "Utilities": "XLU",
+  "Real Estate": "XLRE",
+  "Communication Services": "XLC",
+  "Transportation": "SEA",
+  "Shipping": "SEA",
+  "default": "SPY"
+}

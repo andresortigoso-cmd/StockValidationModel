@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Analyzer — Análisis Fundamental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ── Fondo grid ── -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">STOCK</span>
+        <span class="logo-accent">ANALYZER</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="header-meta">
+        <span class="pill">v1.0</span>
+        <span class="pill">yfinance</span>
+        <span class="status-dot" id="statusDot" title="Backend status"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero / Search ── -->
+  <main>
+    <section class="hero" id="hero">
+      <h1 class="hero-title">
+        Análisis Fundamental<br />
+        <span class="hero-accent">Relativo al Sector</span>
+      </h1>
+      <p class="hero-sub">
+        Introduce un ticker y obtén una puntuación objetiva sobre 100 basada en<br />
+        métricas de valoración, crecimiento y salud financiera comparadas con el ETF sectorial.
+      </p>
+
+      <div class="search-wrap">
+        <div class="search-box" id="searchBox">
+          <span class="search-prefix">$</span>
+          <input
+            type="text"
+            id="tickerInput"
+            class="search-input"
+            placeholder="AAPL, GSL, BRK.B, BBAS3.SA…"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="20"
+          />
+          <button class="search-btn" id="analyzeBtn" aria-label="Analizar">
+            <span class="btn-text">Analizar</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+        <p class="search-hint">Pulsa Enter o haz clic en Analizar · Soporta tickers US e internacionales</p>
+      </div>
+    </section>
+
+    <!-- ── Loader ── -->
+    <div class="loader-wrap hidden" id="loaderWrap">
+      <div class="loader-inner">
+        <div class="loader-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="loader-msg" id="loaderMsg">Obteniendo datos de mercado…</p>
+      </div>
+    </div>
+
+    <!-- ── Error ── -->
+    <div class="error-wrap hidden" id="errorWrap">
+      <div class="error-box">
+        <span class="error-icon">⚠</span>
+        <p class="error-msg" id="errorMsg"></p>
+      </div>
+    </div>
+
+    <!-- ── Results ── -->
+    <section class="results hidden" id="resultsSection">
+
+      <!-- Company header -->
+      <div class="company-header" id="companyHeader"></div>
+
+      <!-- Score card -->
+      <div class="score-section" id="scoreSection"></div>
+
+      <!-- Nav tabs -->
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="quantitative">Métricas Cuantitativas</button>
+        <button class="tab-btn" data-tab="moat">Ventaja Competitiva</button>
+        <button class="tab-btn" data-tab="management">Equipo Directivo</button>
+      </nav>
+
+      <!-- Tab panels -->
+      <div class="tab-panel" id="tab-quantitative"></div>
+      <div class="tab-panel hidden" id="tab-moat"></div>
+      <div class="tab-panel hidden" id="tab-management"></div>
+
+      <!-- Country risk -->
+      <div class="country-row" id="countryRow"></div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Datos vía <strong>yfinance</strong> · Solo para fines educativos · No constituye asesoramiento financiero</p>
+  </footer>
+
+  <script src="js/renderer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
